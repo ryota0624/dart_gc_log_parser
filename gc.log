@@ -1,0 +1,46 @@
+vm-isolate: hard_threshold=8796093022208MB, soft_threshold=70MB, idle_threshold=1MB, reason=initial
+main: hard_threshold=8796093022208MB, soft_threshold=70MB, idle_threshold=1MB, reason=initial
+main: hard_threshold=8796093022208MB, soft_threshold=33MB, idle_threshold=2MB, reason=loaded
+main: hard_threshold=8796093022208MB, soft_threshold=33MB, idle_threshold=2MB, reason=loaded
+[              |                          |     |       |      | new gen     | new gen     | new gen | old gen       | old gen       | old gen     |  store  | delta used   ]
+[ GC isolate   | space (reason)           | GC# | start | time | used (MB)   | capacity MB | external| used (MB)     | capacity (MB) | external MB |  buffer | new  | old   ]
+[              |                          |     |  (s)  | (ms) |before| after|before| after| b4 |aftr| before| after | before| after |before| after| b4 |aftr| (MB) | (MB)  ]
+[ main         ,  StartCMark(   old space),    1,   0.55,   0.1,   0.0,   0.0,   0.5,   0.5, 0.0, 0.0,   38.8,   38.8,   39.3,   39.3,   0.0,   0.0,   0,   0,   0.0,    0.0, ]
+main: hard_threshold=8796093022208MB, soft_threshold=57MB, idle_threshold=47MB, reason=gc
+[ main         ,   MarkSweep(    finalize),    2,   0.55,   4.4,   0.0,   0.0,   0.5,   0.5, 0.0, 0.0,   46.5,   46.3,   46.9,   46.8,   0.0,   0.0,   0,   0,  -0.0,   -0.1, ]
+[ main         ,  StartCMark(   old space),    3,   0.88,   0.1,   0.0,   0.0,   0.5,   0.5, 0.0, 0.0,   61.6,   61.6,   62.1,   62.1,   0.0,   0.0,   0,   0,   0.0,    0.0, ]
+main: hard_threshold=8796093022208MB, soft_threshold=86MB, idle_threshold=70MB, reason=gc
+[ main         ,   MarkSweep(    finalize),    4,   0.89,   5.4,   0.0,   0.0,   0.5,   0.5, 0.0, 0.0,   69.2,   69.2,   69.8,   69.8,   0.0,   0.0,   0,   0,  -0.0,    0.0, ]
+[ main         ,  StartCMark(   old space),    5,   1.32,   0.1,   0.0,   0.0,   0.5,   0.5, 0.0, 0.0,   92.1,   92.1,   92.7,   92.7,   0.0,   0.0,   0,   0,   0.0,    0.0, ]
+main: hard_threshold=8796093022208MB, soft_threshold=124MB, idle_threshold=101MB, reason=gc
+[ main         ,   MarkSweep(    finalize),    6,   1.43,   0.2,   0.0,   0.0,   0.5,   0.5, 0.0, 0.0,   99.7,   99.7,  100.3,  100.3,   0.0,   0.0,   0,   0,  -0.0,    0.0, ]
+[ main         ,  StartCMark(   old space),    7,   1.86,   0.1,   0.0,   0.0,   0.5,   0.5, 0.0, 0.0,  130.3,  130.3,  130.9,  130.9,   0.0,   0.0,   0,   0,   0.0,    0.0, ]
+main: hard_threshold=8796093022208MB, soft_threshold=170MB, idle_threshold=139MB, reason=gc
+[ main         ,   MarkSweep(    finalize),    8,   1.88,  10.4,   0.0,   0.0,   0.5,   0.5, 0.0, 0.0,  137.9,  137.9,  138.5,  138.5,   0.0,   0.0,   0,   0,  -0.0,    0.0, ]
+[ main         ,  StartCMark(   old space),    9,   2.52,   0.1,   0.0,   0.0,   0.5,   0.5, 0.0, 0.0,  176.0,  176.0,  176.7,  176.7,   0.0,   0.0,   0,   0,   0.0,    0.0, ]
+main: hard_threshold=8796093022208MB, soft_threshold=227MB, idle_threshold=185MB, reason=gc
+[ main         ,   MarkSweep(    finalize),   10,   2.63,   0.2,   0.0,   0.0,   0.5,   0.5, 0.0, 0.0,  183.7,  183.7,  184.4,  184.4,   0.0,   0.0,   0,   0,  -0.0,    0.0, ]
+[ main         ,  StartCMark(   old space),   11,   3.28,   0.1,   0.0,   0.0,   0.5,   0.5, 0.0, 0.0,  229.4,  229.4,  230.2,  230.2,   0.0,   0.0,   0,   0,   0.0,    0.0, ]
+main: hard_threshold=8796093022208MB, soft_threshold=291MB, idle_threshold=238MB, reason=gc
+[ main         ,   MarkSweep(    finalize),   12,   3.39,   0.2,   0.0,   0.0,   0.5,   0.5, 0.0, 0.0,  237.1,  237.1,  237.9,  237.9,   0.0,   0.0,   0,   0,  -0.0,    0.0, ]
+[ main         ,  StartCMark(   old space),   13,   4.25,   0.1,   0.0,   0.0,   0.5,   0.5, 0.0, 0.0,  298.1,  298.1,  299.0,  299.0,   0.0,   0.0,   0,   0,   0.0,    0.0, ]
+main: hard_threshold=8796093022208MB, soft_threshold=370MB, idle_threshold=307MB, reason=gc
+[ main         ,   MarkSweep(    finalize),   14,   4.27,  19.6,   0.0,   0.0,   0.5,   0.5, 0.0, 0.0,  305.7,  305.7,  306.6,  306.6,   0.0,   0.0,   0,   0,  -0.0,    0.0, ]
+[ main         ,  StartCMark(   old space),   15,   5.35,   0.1,   0.0,   0.0,   0.5,   0.5, 0.0, 0.0,  374.4,  374.4,  375.4,  375.4,   0.0,   0.0,   0,   0,   0.0,    0.0, ]
+main: hard_threshold=8796093022208MB, soft_threshold=456MB, idle_threshold=383MB, reason=gc
+[ main         ,   MarkSweep(    finalize),   16,   5.46,   0.2,   0.0,   0.0,   0.5,   0.5, 0.0, 0.0,  382.0,  382.0,  383.0,  383.0,   0.0,   0.0,   0,   0,  -0.0,    0.0, ]
+[ main         ,  StartCMark(   old space),   17,   6.54,   0.1,   0.0,   0.0,   0.5,   0.5, 0.0, 0.0,  458.3,  458.3,  459.4,  459.4,   0.0,   0.0,   0,   0,   0.0,    0.0, ]
+main: hard_threshold=8796093022208MB, soft_threshold=542MB, idle_threshold=467MB, reason=gc
+[ main         ,   MarkSweep(    finalize),   18,   6.65,   0.2,   0.0,   0.0,   0.5,   0.5, 0.0, 0.0,  466.0,  466.0,  467.1,  467.1,   0.0,   0.0,   0,   0,  -0.0,    0.0, ]
+[ main         ,  StartCMark(   old space),   19,   7.84,   0.1,   0.0,   0.0,   0.5,   0.5, 0.0, 0.0,  549.9,  549.9,  551.1,  551.1,   0.0,   0.0,   0,   0,   0.0,    0.0, ]
+main: hard_threshold=8796093022208MB, soft_threshold=629MB, idle_threshold=559MB, reason=gc
+[ main         ,   MarkSweep(    finalize),   20,   7.87,  28.8,   0.0,   0.0,   0.5,   0.5, 0.0, 0.0,  557.5,  557.5,  558.8,  558.8,   0.0,   0.0,   0,   0,  -0.0,    0.0, ]
+[ main         ,  StartCMark(   old space),   21,   9.06,   0.1,   0.0,   0.0,   0.5,   0.5, 0.0, 0.0,  633.8,  633.8,  635.2,  635.2,   0.0,   0.0,   0,   0,   0.0,    0.0, ]
+main: hard_threshold=8796093022208MB, soft_threshold=698MB, idle_threshold=642MB, reason=gc
+[ main         ,   MarkSweep(    finalize),   22,   9.17,   0.1,   0.0,   0.0,   0.5,   0.5, 0.0, 0.0,  641.4,  641.4,  642.8,  642.8,   0.0,   0.0,   0,   0,  -0.0,    0.0, ]
+[ main         ,  StartCMark(   old space),   23,  10.04,   0.1,   0.0,   0.0,   0.5,   0.5, 0.0, 0.0,  702.5,  702.5,  703.9,  703.9,   0.0,   0.0,   0,   0,   0.0,    0.0, ]
+main: hard_threshold=8796093022208MB, soft_threshold=748MB, idle_threshold=711MB, reason=gc
+[ main         ,   MarkSweep(    finalize),   24,  10.15,   0.2,   0.0,   0.0,   0.5,   0.5, 0.0, 0.0,  710.1,  710.1,  711.6,  711.6,   0.0,   0.0,   0,   0,  -0.0,    0.0, ]
+[ main         ,  StartCMark(   old space),   25,  10.68,   0.1,   0.0,   0.0,   0.5,   0.5, 0.0, 0.0,  748.2,  748.2,  749.8,  749.8,   0.0,   0.0,   0,   0,   0.0,    0.0, ]
+main: hard_threshold=8796093022208MB, soft_threshold=776MB, idle_threshold=757MB, reason=gc
+[ main         ,   MarkSweep(    finalize),   26,  10.79,   0.1,   0.0,   0.0,   0.5,   0.5, 0.0, 0.0,  755.9,  755.9,  757.4,  757.4,   0.0,   0.0,   0,   0,  -0.0,    0.0, ]
