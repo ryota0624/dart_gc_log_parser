@@ -1,26 +1,54 @@
-A sample command-line application with an entrypoint in `bin/`, library code
-in `lib/`, and example unit test in `test/`.
+# Dart GC Log Parser
+
+A command-line tool for parsing Dart VM GC logs (`gc.log`), structuring them as JSON, and outputting them to standard output.  
+This tool supports both configuration/reason lines and GC event lines, making it easy to analyze and process Dart GC activity.
 
 ---
 
-# GCログ構造化ツール 実装計画
+## Features
 
-## 概要
+- **Parses Dart VM GC logs**: Supports both config/reason lines and detailed GC event lines.
+- **Outputs structured JSON**: Each log entry is output as a JSON object, suitable for further processing or ingestion.
+- **Flexible input**: Accepts input from a file (default: `gc.log`) or from standard input (pipe).
+- **CLI-friendly**: Simple to use in shell pipelines or as a standalone tool.
 
-`gc.log`ファイルをパースし、GC関連のログを構造化して標準出力（infoログ）に流すツールを実装する。  
-GC実行ログだけでなく、設定変更や理由行も含めて構造化出力する。
+---
 
-## 要件
+## Usage
 
-- 入力: `gc.log`ファイル
-- 出力: 構造化されたGCログ情報（JSON形式、標準出力）
-- ログタイプ（log_type）フィールドを付与し、以下を区別する
-  - `config`: 設定変更や理由行
-  - `gc_event`: GC実行ログ行
+### 1. From a log file
 
-## 構造化例
+```sh
+dart run bin/gc_log_parser.dart gc.log
+```
 
-### 設定変更・理由行
+If no argument is given, it defaults to `gc.log` in the current directory.
+
+### 2. From standard input (pipe)
+
+```sh
+cat gc.log | dart run bin/gc_log_parser.dart
+```
+
+or
+
+```sh
+some_command_generating_gc_log | dart run bin/gc_log_parser.dart
+```
+
+### 3. Real-time parsing from a running application
+
+```sh
+./app 2>&1 | tee /dev/stderr | dart run bin/gc_log_parser.dart
+```
+
+---
+
+## Output Example
+
+Each line of output is a JSON object, either for a config/reason line or a GC event line.
+
+### Config/Reason Line
 
 ```json
 {
@@ -33,7 +61,7 @@ GC実行ログだけでなく、設定変更や理由行も含めて構造化出
 }
 ```
 
-### GCイベント行
+### GC Event Line
 
 ```json
 {
@@ -71,17 +99,41 @@ GC実行ログだけでなく、設定変更や理由行も含めて構造化出
 }
 ```
 
-## 実装手順
+---
 
-1. `gc.log`ファイルを1行ずつ読み込む
-2. 各行の種類を判定
-    - 設定変更・理由行（`main: hard_threshold=...` など）は `config` としてパース
-    - GCイベント行（`[ ... ]`）は `gc_event` としてパース
-    - ヘッダー行や空行はスキップ
-3. パースした情報をJSON形式で標準出力に出力
-4. 必要に応じてエラー処理やバリデーションを実装
+## Design & Implementation
 
-## 備考
+- **Language**: Dart
+- **Entry point**: `bin/gc_log_parser.dart`
+- **Parsing**:  
+  - Config/reason lines are matched with a regular expression.
+  - GC event lines are parsed by splitting on commas, making the parser robust to whitespace and formatting variations.
+- **Output**: Each parsed log entry is printed as a single-line JSON object to standard output.
 
-- 使用言語・フレームワークは後で決定
-- 出力形式や抽出項目は今後の要件追加で調整可能
+---
+
+## Testing
+
+Unit tests are provided in `test/gc_log_parser/parser_test.dart`.  
+They verify that both config and GC event lines are parsed and structured correctly.
+
+Run tests with:
+
+```sh
+dart test test/gc_log_parser/parser_test.dart
+```
+
+---
+
+## Extending
+
+- The parser can be extended to support additional log formats or output schemas.
+- Error handling and validation can be enhanced as needed.
+
+---
+
+## License
+
+MIT License
+
+---
