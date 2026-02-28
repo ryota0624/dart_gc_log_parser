@@ -1,0 +1,63 @@
+name: Release AOT binaries
+
+on:
+  push:
+    tags:
+      - "v*"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  build-and-release:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, macos-latest, windows-latest]
+    runs-on: ${{ matrix.os }}
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Set up Dart
+        uses: dart-lang/setup-dart@v1
+        with:
+          sdk: "3.11.1"
+
+      - name: Install dependencies
+        run: dart pub get
+
+      - name: Detect platform
+        shell: bash
+        run: |
+          if [[ "${RUNNER_OS}" == "Windows" ]]; then
+            EXT=".exe"
+            ARCH="${PROCESSOR_ARCHITECTURE,,}"
+            OS_ID="windows"
+          else
+            EXT=""
+            ARCH="$(uname -m)"
+            OS_ID="$(echo "${RUNNER_OS}" | tr '[:upper:]' '[:lower:]')"
+          fi
+          echo "EXT=${EXT}" >> "$GITHUB_ENV"
+          echo "ARCH=${ARCH}" >> "$GITHUB_ENV"
+          echo "OS_ID=${OS_ID}" >> "$GITHUB_ENV"
+
+      - name: Build AOT executable
+        shell: bash
+        run: |
+          mkdir -p dist
+          dart compile exe bin/gc_log_parser.dart -o "dist/gc_log_parser${EXT}"
+
+      - name: Package artifact
+        shell: bash
+        run: |
+          ASSET="gc_log_parser-${OS_ID}-${ARCH}${EXT}"
+          mv "dist/gc_log_parser${EXT}" "dist/${ASSET}"
+
+      - name: Publish GitHub Release assets
+        uses: softprops/action-gh-release@v2
+        with:
+          files: dist/*

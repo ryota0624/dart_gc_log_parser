@@ -42,6 +42,27 @@ some_command_generating_gc_log | dart run bin/gc_log_parser.dart
 ./app 2>&1 | tee /dev/stderr | dart run bin/gc_log_parser.dart
 ```
 
+### 4. Prebuilt binaries (AOT)
+
+Download the latest binary from GitHub Releases.
+
+Binary name format:
+- `gc_log_parser-<os>-<arch>`
+- Windows adds `.exe` (example: `gc_log_parser-windows-amd64.exe`)
+
+macOS/Linux:
+
+```sh
+chmod +x ./gc_log_parser-macos-arm64
+./gc_log_parser-macos-arm64 gc.log
+```
+
+Windows (PowerShell):
+
+```powershell
+.\gc_log_parser-windows-amd64.exe gc.log
+```
+
 ---
 
 ## Output Example
